@@ -1,0 +1,123 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f0f2f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+}
+
+.app {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 20px;
+}
+
+.left {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.calculator {
+  background: #222;
+  padding: 20px;
+  border-radius: 16px;
+  width: 300px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+#display {
+  width: 100%;
+  box-sizing: border-box;
+  height: 60px;
+  font-size: 28px;
+  text-align: right;
+  padding: 0 12px;
+  margin-bottom: 16px;
+  border: none;
+  border-radius: 8px;
+  background: #333;
+  color: #fff;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+button {
+  height: 55px;
+  font-size: 20px;
+  border: none;
+  border-radius: 8px;
+  background: #444;
+  color: #fff;
+  cursor: pointer;
+}
+
+button:hover { background: #555; }
+.span-2 { grid-column: span 2; }
+.equals { background: #ff9500; }
+.equals:hover { background: #ffaa33; }
+
+.toggle {
+  height: 44px;
+  font-size: 16px;
+  background: #1976d2;
+}
+.toggle:hover { background: #2a86e0; }
+
+.notepad {
+  display: block;
+  background: #fff;
+  padding: 20px;
+  border-radius: 16px;
+  width: 320px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.notepad.hidden { display: none; }
+.notepad h2 { margin-top: 0; }
+
+.notepad input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.save { width: 100%; background: #2e7d32; margin-bottom: 12px; }
+.save:hover { background: #3a9440; }
+
+#entries { list-style: none; padding: 0; max-height: 220px; overflow-y: auto; }
+
+#entries li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.income { color: #2e7d32; }
+.expense { color: #c62828; }
+.other { color: #555; }
+
+.del {
+  height: 28px;
+  width: 28px;
+  font-size: 14px;
+  background: #ddd;
+  color: #333;
+}
+
+.totals p { margin: 4px 0; }

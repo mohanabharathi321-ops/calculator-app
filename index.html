@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+
+    <div class="left">
+      <div class="calculator">
+        <input type="text" id="display" readonly>
+        <div class="buttons">
+          <button onclick="clearDisplay()" class="span-2">C</button>
+          <button onclick="deleteLast()">⌫</button>
+          <button onclick="append('/')">÷</button>
+
+          <button onclick="append('7')">7</button>
+          <button onclick="append('8')">8</button>
+          <button onclick="append('9')">9</button>
+          <button onclick="append('*')">×</button>
+
+          <button onclick="append('4')">4</button>
+          <button onclick="append('5')">5</button>
+          <button onclick="append('6')">6</button>
+          <button onclick="append('-')">−</button>
+
+          <button onclick="append('1')">1</button>
+          <button onclick="append('2')">2</button>
+          <button onclick="append('3')">3</button>
+          <button onclick="append('+')">+</button>
+
+          <button onclick="append('0')" class="span-2">0</button>
+          <button onclick="append('.')">.</button>
+          <button onclick="calculate()" class="equals">=</button>
+        </div>
+      </div>
+      <button class="toggle" onclick="toggleNotepad()">Open / Close Notepad</button>
+    </div>
+
+    <div class="notepad" id="notepad">
+      <h2>Accounting Notepad</h2>
+      <input type="text" id="note" placeholder="Note (e.g. Rent, Sales)">
+      <input type="text" id="type" list="types" placeholder="Type (e.g. Income, Expense)">
+      <datalist id="types">
+        <option value="Income">
+        <option value="Expense">
+      </datalist>
+      <button onclick="saveEntry()" class="save">Save result</button>
+      <ul id="entries"></ul>
+      <div class="totals">
+        <p>Income: ₹<span id="totalIncome">0</span></p>
+        <p>Expense: ₹<span id="totalExpense">0</span></p>
+        <p><strong>Balance: ₹<span id="balance">0</span></strong></p>
+      </div>
+    </div>
+
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
