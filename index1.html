@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CalcPro</title>
+  <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- CALCULATOR -->
+    <div class="calc-card">
+      <div class="brand">Calc<span>Pro</span></div>
+
+      <div class="screen">
+        <div id="history" class="history"></div>
+        <input type="text" id="display" readonly value="0">
+      </div>
+
+      <div class="keys">
+        <button class="key fn" onclick="clearAll()">C</button>
+        <button class="key fn" onclick="backspace()">⌫</button>
+        <button class="key fn" onclick="press('/')">÷</button>
+        <button class="key op" onclick="press('*')">×</button>
+
+        <button class="key" onclick="press('7')">7</button>
+        <button class="key" onclick="press('8')">8</button>
+        <button class="key" onclick="press('9')">9</button>
+        <button class="key op" onclick="press('-')">−</button>
+
+        <button class="key" onclick="press('4')">4</button>
+        <button class="key" onclick="press('5')">5</button>
+        <button class="key" onclick="press('6')">6</button>
+        <button class="key op" onclick="press('+')">+</button>
+
+        <button class="key" onclick="press('1')">1</button>
+        <button class="key" onclick="press('2')">2</button>
+        <button class="key" onclick="press('3')">3</button>
+        <button class="key equals tall" onclick="calculate()">=</button>
+
+        <button class="key span2" onclick="press('0')">0</button>
+        <button class="key" onclick="press('.')">.</button>
+      </div>
+
+      <button class="open-btn" id="trackerBtn" onclick="toggleTracker()">
+        Open Money Tracker <span id="arrow">▾</span>
+      </button>
+    </div>
+
+    <!-- MONEY TRACKER (hidden at start) -->
+    <div class="tracker hidden" id="tracker">
+      <h2>Money Tracker</h2>
+      <p class="muted">Today: <span id="todayLabel"></span></p>
+
+      <div id="alerts"></div>
+
+      <div class="stats">
+        <div class="stat"><span>Spent today</span><strong id="spentToday">₹0</strong></div>
+        <div class="stat"><span>Daily limit</span><strong id="limitShow">Not set</strong></div>
+        <div class="stat"><span>Purchases</span><strong id="countShow">0</strong></div>
+      </div>
+
+      <div class="bar"><div id="spendBar" class="fill"></div></div>
+      <h3>My balance</h3>
+      <div class="stats">
+        <div class="stat"><span>Income</span><strong id="totIncome">₹0</strong></div>
+        <div class="stat"><span>Spent</span><strong id="totExpense">₹0</strong></div>
+        <div class="stat"><span>Balance</span><strong id="balance">₹0</strong></div>
+      </div>
+      <h3>Add an entry</h3>
+      <div class="form">
+        <div class="amount-row">
+          <input type="number" id="amount" placeholder="Amount (type here)" step="any" min="0" inputmode="decimal">
+          <button class="small" onclick="useResult()" title="Copy the calculator result">Use result</button>
+        </div>
+        <input type="text" id="note" placeholder="Note (e.g. Groceries, Rent)">
+        <div class="chips">
+          <button class="chip" data-type="expense" onclick="pickType('expense')">Expense</button>
+          <button class="chip" data-type="saving" onclick="pickType('saving')">Savings</button>
+          <button class="chip" data-type="income" onclick="pickType('income')">Income</button>
+        </div>
+        <button class="add" onclick="addEntry()">Add entry</button>
+        <p id="formMsg" class="form-msg"></p>
+      </div>
+
+      <h3>Settings</h3>
+      <div class="settings">
+        <label>Daily spending limit (₹)
+          <input type="number" id="setLimit" min="0" placeholder="e.g. 1000">
+        </label>
+        <label>Max purchases per day
+          <input type="number" id="setMax" min="0" placeholder="e.g. 5">
+        </label>
+        <label>Savings goal (₹)
+          <input type="number" id="setGoal" min="0" placeholder="e.g. 20000">
+        </label>
+        <button class="small wide" onclick="saveSettings()">Save settings</button>
+      </div>
+
+      <h3>Savings</h3>
+      <div class="savings-box">
+        <div class="stat"><span>Total saved</span><strong id="savedTotal">₹0</strong></div>
+        <div class="bar"><div id="saveBar" class="fill green"></div></div>
+        <p class="muted" id="goalText">Set a savings goal in Settings.</p>
+        <ul id="savingsList" class="list"></ul>
+      </div>
+
+      <h3>Today's entries</h3>
+      <ul id="todayList" class="list"></ul>
+
+      <h3>Last 7 days (spending)</h3>
+      <div id="week" class="week"></div>
+
+      <button class="reset" onclick="resetData()">Reset all data</button>
+    </div>
+
+  </div>
+  <script src="script1.js"></script>
+</body>
+</html>
